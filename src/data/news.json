@@ -2,6 +2,7 @@
   "version": 1,
   "show": 3,
   "items": [
+    { "date": "2026-12-12", "appId": "clink-to-rich",       "text": { "ja": "「億までチャリン」を公開しました" } },
     { "date": "2026-11-28", "appId": "dont-switch",         "text": { "ja": "「乗り換えたら負け」を公開しました" } },
     { "date": "2026-11-25", "appId": "tiny-gold-bar",       "text": { "ja": "「金塊、ちっさ！」を公開しました" } },
     { "date": "2026-11-22", "appId": "sketch-japan-47",     "text": { "ja": "「都道府県お絵かき採点」を公開しました" } },

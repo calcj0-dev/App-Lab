@@ -354,9 +354,9 @@
       "id": "clink-to-rich",
       "category": "money-game",
       "featured": false,
-      "status": "coming",
+      "status": "public",
       "order": 8,
-      "url": null,
+      "url": "https://clink-to-rich.vercel.app",
       "image": "images/clink-to-rich.webp",
       "name": {
         "ja": "億までチャリン"
@@ -412,6 +412,38 @@
       "notes": [],
       "imageAlt": {
         "ja": "年金運用課へようこその共有画像"
+      }
+    },
+    {
+      "id": "kabukura-nengajo",
+      "category": "money-game",
+      "featured": false,
+      "status": "coming",
+      "order": 10,
+      "url": null,
+      "image": "images/kabukura-nengajo.webp",
+      "name": {
+        "ja": "株クラ年賀状メーカー"
+      },
+      "tagline": {
+        "ja": "2026年の投資を7問でふりかえり、年賀状に。"
+      },
+      "description": {
+        "ja": "2026年の投資を7問でふりかえると、あなたの投資タイプのひつじが描かれた2027年の年賀状ができます。口座の中身や金額は聞きません。"
+      },
+      "tags": {
+        "ja": [
+          "無料",
+          "7問で完成",
+          "スマホ向け"
+        ]
+      },
+      "notice": {
+        "ja": "ネタです。投資の助言ではありません。投資は自己責任で。"
+      },
+      "notes": [],
+      "imageAlt": {
+        "ja": "株クラ年賀状メーカーの年賀状の見本"
       }
     }
   ]

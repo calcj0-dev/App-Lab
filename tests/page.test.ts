@@ -78,10 +78,11 @@ describe('T-03 ordering', () => {
       'portfolio-pals',
       'tiny-gold-bar',
       'dont-switch',
+      'clink-to-rich',
       'life-wealth',
       'stock-price-maker',
-      'clink-to-rich',
       'pension-office',
+      'kabukura-nengajo',
     ]);
     expect(groups[2].apps.map((a) => a.id)).toEqual(['city-chase', 'nagatacho-politics', 'sketch-japan-47']);
   });
@@ -90,7 +91,7 @@ describe('T-03 ordering', () => {
     const d = data();
     Object.assign(find(d, 'stock-price-maker'), { status: 'public', url: 'https://example.com' });
     const money = groupApps(d.apps, d.site.categories)[1].apps.map((a) => a.id);
-    expect(money.slice(5, 7)).toEqual(['stock-price-maker', 'life-wealth']);
+    expect(money.slice(5, 8)).toEqual(['stock-price-maker', 'clink-to-rich', 'life-wealth']);
   });
 
   it('renders sections in that order', () => {

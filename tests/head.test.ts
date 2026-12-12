@@ -50,6 +50,7 @@ describe('T-07 head', () => {
       '投資キャラ診断',
       '都道府県お絵かき採点',
       '乗り換えたら負け',
+      '億までチャリン',
     ]);
     expect(items[0].applicationCategory).toBe('FinanceApplication');
     expect(items[1].applicationCategory).toBe('GameApplication');
