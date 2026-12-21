@@ -35,6 +35,38 @@
       }
     },
     {
+      "id": "true-hourly-wage",
+      "category": "tool",
+      "featured": false,
+      "status": "coming",
+      "order": 2,
+      "url": null,
+      "image": "images/true-hourly-wage.webp",
+      "name": {
+        "ja": "あなたの本当の時給"
+      },
+      "tagline": {
+        "ja": "残業も通勤も入れた本当の時給"
+      },
+      "description": {
+        "ja": "年収・残業・通勤時間から、手取りを働くために使った時間で割った「本当の時給」を出します。入力した数字はこの端末の中だけで計算し、外に送りません。"
+      },
+      "tags": {
+        "ja": [
+          "無料",
+          "登録不要",
+          "端末内で計算"
+        ]
+      },
+      "notice": {
+        "ja": "手取りは目安です。転職をすすめるものではありません。"
+      },
+      "notes": [],
+      "imageAlt": {
+        "ja": "あなたの本当の時給の共有画像"
+      }
+    },
+    {
       "id": "trader-vs-autopilot",
       "category": "money-game",
       "featured": false,
@@ -444,6 +476,36 @@
       "notes": [],
       "imageAlt": {
         "ja": "株クラ年賀状メーカーの年賀状の見本"
+      }
+    },
+    {
+      "id": "octopus-brothers",
+      "category": "board-game",
+      "featured": false,
+      "status": "coming",
+      "order": 1,
+      "url": null,
+      "image": "images/octopus-brothers.webp",
+      "name": {
+        "ja": "オクトパスブラザーズ"
+      },
+      "tagline": {
+        "ja": "タコが覆いかぶさる、重ねる三目並べ"
+      },
+      "description": {
+        "ja": "大・中・小のタコを置いたり動かしたりして、先に3匹並べたら勝ち。大きいタコは小さいタコに覆いかぶさります。コンピュータとも、2人でも遊べます。"
+      },
+      "tags": {
+        "ja": [
+          "無料",
+          "2人で遊べる",
+          "登録不要"
+        ]
+      },
+      "notice": null,
+      "notes": [],
+      "imageAlt": {
+        "ja": "オクトパスブラザーズの共有画像"
       }
     }
   ]

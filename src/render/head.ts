@@ -15,6 +15,7 @@ const SCHEMA_CATEGORY: Record<string, string> = {
   tool: 'FinanceApplication',
   'money-game': 'GameApplication',
   game: 'GameApplication',
+  'board-game': 'GameApplication',
 };
 
 const OG_IMAGE_WIDTH = 1200;

@@ -71,7 +71,8 @@ describe('T-03 ordering', () => {
   it('groups by category, then public before coming, then by order', () => {
     const d = data();
     const groups = groupApps(d.apps, d.site.categories);
-    expect(groups.map((g) => g.category.id)).toEqual(['tool', 'money-game', 'game']);
+    expect(groups.map((g) => g.category.id)).toEqual(['tool', 'money-game', 'game', 'board-game']);
+    expect(groups[0].apps.map((a) => a.id)).toEqual(['tameru', 'true-hourly-wage']);
     expect(groups[1].apps.map((a) => a.id)).toEqual([
       'trader-vs-autopilot',
       'takarakuji-gacha',
@@ -85,6 +86,7 @@ describe('T-03 ordering', () => {
       'kabukura-nengajo',
     ]);
     expect(groups[2].apps.map((a) => a.id)).toEqual(['city-chase', 'nagatacho-politics', 'sketch-japan-47']);
+    expect(groups[3].apps.map((a) => a.id)).toEqual(['octopus-brothers']);
   });
 
   it('moves a coming app up when it becomes public', () => {
@@ -261,6 +263,7 @@ describe('table of contents', () => {
     expect(toc).toContain('href="#category-tool">資産形成のツール<span class="toc-count">1</span>');
     expect(toc).toContain('href="#category-money-game">お金のゲーム<span class="toc-count">6</span>');
     expect(toc).toContain('href="#category-game">いろいろなゲーム<span class="toc-count">3</span>');
+    expect(toc).toContain('href="#category-board-game">ボードゲーム<span class="toc-count">0</span>');
     expect(toc).toContain('href="#news-heading">お知らせ</a>');
     expect(toc).not.toContain('target=');
   });
@@ -288,7 +291,8 @@ describe('coming list', () => {
 
   it('is left out when a category has no coming apps', () => {
     const { body } = renderPage(data(), build);
-    const games = body.slice(body.indexOf('id="category-game"'), body.indexOf('id="news-heading"'));
+    const games = body.slice(body.indexOf('id="category-game"'), body.indexOf('id="category-board-game"'));
+    expect(games).toContain('class="cards"');
     expect(games).not.toContain('class="coming"');
   });
 
@@ -296,7 +300,7 @@ describe('coming list', () => {
     const d = data();
     for (const id of ['city-chase', 'nagatacho-politics', 'sketch-japan-47']) Object.assign(find(d, id), { status: 'coming', url: null });
     const { body } = renderPage(d, build);
-    const games = body.slice(body.indexOf('id="category-game"'), body.indexOf('id="news-heading"'));
+    const games = body.slice(body.indexOf('id="category-game"'), body.indexOf('id="category-board-game"'));
     expect(games).not.toContain('class="cards"');
     expect(games).toContain('もうすぐ公開（3）');
   });
