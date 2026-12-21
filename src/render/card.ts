@@ -35,6 +35,8 @@ function renderMedia(app: App, ctx: RenderContext, href: string | null): string 
 export interface CardOptions {
   /** Last day to show NEW (`YYYY-MM-DD`); the page script hides it after that day. */
   newUntil?: string | null;
+  /** false outside the app's main category, so `id="app-<id>"` stays unique. */
+  anchor?: boolean;
 }
 
 export function renderCard(app: App, ctx: RenderContext, options: CardOptions = {}): string {
@@ -79,7 +81,7 @@ export function renderCard(app: App, ctx: RenderContext, options: CardOptions = 
     : '';
 
   return [
-    `<article class="${classes.join(' ')}" id="app-${escapeHtml(app.id)}">`,
+    `<article class="${classes.join(' ')}"${options.anchor === false ? '' : ` id="app-${escapeHtml(app.id)}"`}>`,
     renderMedia(app, ctx, href),
     '<div class="card-body">',
     `<div class="card-title"><h3 class="card-name">${escapeHtml(loc(app.name, lang))}</h3>${badge}${newBadge}</div>`,

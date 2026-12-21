@@ -8,7 +8,7 @@ import { renderHead } from './head.ts';
 import { escapeHtml } from './html.ts';
 import { t } from './i18n.ts';
 import { renderNews } from './news.ts';
-import { groupApps, newUntil, type CategoryGroup } from './order.ts';
+import { groupApps, isMainCategory, newUntil, type CategoryGroup } from './order.ts';
 import { renderProfile } from './profile.ts';
 
 export interface BuildInfo {
@@ -59,7 +59,10 @@ export function renderPage(data: PortalData, build: BuildInfo): RenderedPage {
       const open = apps.filter((a) => a.status === 'public');
       const coming = apps.filter((a) => a.status !== 'public');
       const cards = open
-        .map((app) => renderCard(app, ctx, { newUntil: newUntil(app, data.news.items, build.today) }))
+        .map((app) => renderCard(app, ctx, {
+          newUntil: newUntil(app, data.news.items, build.today),
+          anchor: isMainCategory(app, category.id),
+        }))
         .join('');
       return [
         `<section class="section category category--${escapeHtml(category.id)}" aria-labelledby="category-${escapeHtml(category.id)}">`,

@@ -86,7 +86,7 @@ describe('T-03 ordering', () => {
       'kabukura-nengajo',
     ]);
     expect(groups[2].apps.map((a) => a.id)).toEqual(['city-chase', 'nagatacho-politics', 'sketch-japan-47']);
-    expect(groups[3].apps.map((a) => a.id)).toEqual(['octopus-brothers']);
+    expect(groups[3].apps.map((a) => a.id)).toEqual(['city-chase', 'nagatacho-politics', 'octopus-brothers', 'life-wealth']);
   });
 
   it('moves a coming app up when it becomes public', () => {
@@ -263,7 +263,7 @@ describe('table of contents', () => {
     expect(toc).toContain('href="#category-tool">資産形成のツール<span class="toc-count">1</span>');
     expect(toc).toContain('href="#category-money-game">お金のゲーム<span class="toc-count">6</span>');
     expect(toc).toContain('href="#category-game">いろいろなゲーム<span class="toc-count">3</span>');
-    expect(toc).toContain('href="#category-board-game">ボードゲーム<span class="toc-count">0</span>');
+    expect(toc).toContain('href="#category-board-game">ボードゲーム<span class="toc-count">2</span>');
     expect(toc).toContain('href="#news-heading">お知らせ</a>');
     expect(toc).not.toContain('target=');
   });
@@ -303,6 +303,37 @@ describe('coming list', () => {
     const games = body.slice(body.indexOf('id="category-game"'), body.indexOf('id="category-board-game"'));
     expect(games).not.toContain('class="cards"');
     expect(games).toContain('もうすぐ公開（3）');
+  });
+});
+
+describe('several categories', () => {
+  const section = (body: string, id: string, next: string) => body.slice(body.indexOf(`id="category-${id}"`), body.indexOf(next));
+
+  it('shows an app in each of its categories', () => {
+    const { body } = renderPage(data(), build);
+    const games = section(body, 'game', 'id="category-board-game"');
+    const board = section(body, 'board-game', 'id="news-heading"');
+    expect(games).toContain('<h3 class="card-name">シティチェイス（City Chase）</h3>');
+    expect(board).toContain('<h3 class="card-name">シティチェイス（City Chase）</h3>');
+    expect(board).toContain('<p class="coming-name">LIFE &amp; WEALTH</p>');
+    expect(board).toContain('もうすぐ公開（2）');
+  });
+
+  it('puts the app-<id> anchor only in the main (first) category, so ids stay unique', () => {
+    const { body } = renderPage(data(), build);
+    expect(section(body, 'game', 'id="category-board-game"')).toContain('id="app-city-chase"');
+    expect(section(body, 'money-game', 'id="category-game"')).toContain('id="app-life-wealth"');
+    const board = section(body, 'board-game', 'id="news-heading"');
+    expect(board).not.toContain('id="app-city-chase"');
+    expect(board).not.toContain('id="app-life-wealth"');
+    expect(board).toContain('id="app-octopus-brothers"');
+    const ids = [...body.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    expect(ids.length).toBe(new Set(ids).size);
+  });
+
+  it('lists an app once in the structured data', () => {
+    const { head } = renderPage(data(), build);
+    expect(head.match(/"name":"シティチェイス（City Chase）"/g)?.length).toBe(1);
   });
 });
 

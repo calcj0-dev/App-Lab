@@ -53,7 +53,7 @@ export function structuredData(data: PortalData, siteUrl: string): object[] {
           name: loc(app.name),
           url: app.url,
           description: loc(app.description),
-          applicationCategory: SCHEMA_CATEGORY[app.category] ?? 'WebApplication',
+          applicationCategory: SCHEMA_CATEGORY[app.categories[0]?.id ?? ''] ?? 'WebApplication',
           operatingSystem: 'Web',
           offers: { '@type': 'Offer', price: 0, priceCurrency: 'JPY' },
         },

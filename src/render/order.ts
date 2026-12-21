@@ -7,9 +7,20 @@ export interface CategoryGroup {
 
 /**
  * Groups apps by category (site.json order), then within a category:
- * public before coming, each by `order` (設計書 5.1).
+ * public before coming, each by its `order` in that category (設計書 5.1).
+ * An app listed in several categories appears in each of them.
  * Categories with no apps are left out.
  */
+/** The app's `order` in one category. */
+export function orderIn(app: App, categoryId: string): number {
+  return app.categories.find((c) => c.id === categoryId)?.order ?? Number.MAX_SAFE_INTEGER;
+}
+
+/** True in the app's first (main) category: only there does it get the `app-<id>` anchor. */
+export function isMainCategory(app: App, categoryId: string): boolean {
+  return app.categories[0]?.id === categoryId;
+}
+
 export function groupApps(apps: App[], categories: Category[]): CategoryGroup[] {
   const statusRank = (a: App) => (a.status === 'public' ? 0 : 1);
   return [...categories]
@@ -17,8 +28,8 @@ export function groupApps(apps: App[], categories: Category[]): CategoryGroup[] 
     .map((category) => ({
       category,
       apps: apps
-        .filter((a) => a.category === category.id)
-        .sort((a, b) => statusRank(a) - statusRank(b) || a.order - b.order),
+        .filter((a) => a.categories.some((c) => c.id === category.id))
+        .sort((a, b) => statusRank(a) - statusRank(b) || orderIn(a, category.id) - orderIn(b, category.id)),
     }))
     .filter((g) => g.apps.length > 0);
 }

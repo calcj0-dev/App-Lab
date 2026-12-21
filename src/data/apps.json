@@ -3,10 +3,11 @@
   "apps": [
     {
       "id": "tameru",
-      "category": "tool",
+      "categories": [
+        { "id": "tool", "order": 1 }
+      ],
       "featured": true,
       "status": "public",
-      "order": 1,
       "url": "https://tameru-lovat.vercel.app",
       "image": "images/tameru.webp",
       "name": {
@@ -36,10 +37,11 @@
     },
     {
       "id": "true-hourly-wage",
-      "category": "tool",
+      "categories": [
+        { "id": "tool", "order": 2 }
+      ],
       "featured": false,
       "status": "coming",
-      "order": 2,
       "url": null,
       "image": "images/true-hourly-wage.webp",
       "name": {
@@ -68,10 +70,11 @@
     },
     {
       "id": "trader-vs-autopilot",
-      "category": "money-game",
+      "categories": [
+        { "id": "money-game", "order": 1 }
+      ],
       "featured": false,
       "status": "public",
-      "order": 1,
       "url": "https://trader-vs-autopilot.vercel.app/",
       "image": "images/trader-vs-autopilot.webp",
       "name": {
@@ -100,10 +103,11 @@
     },
     {
       "id": "takarakuji-gacha",
-      "category": "money-game",
+      "categories": [
+        { "id": "money-game", "order": 2 }
+      ],
       "featured": false,
       "status": "public",
-      "order": 2,
       "url": "https://100-pull-lottery.vercel.app",
       "image": "images/takarakuji-gacha.webp",
       "name": {
@@ -132,10 +136,12 @@
     },
     {
       "id": "city-chase",
-      "category": "game",
+      "categories": [
+        { "id": "game", "order": 1 },
+        { "id": "board-game", "order": 1 }
+      ],
       "featured": false,
       "status": "public",
-      "order": 1,
       "url": "https://building-chase.vercel.app",
       "image": "images/city-chase.webp",
       "name": {
@@ -162,10 +168,12 @@
     },
     {
       "id": "nagatacho-politics",
-      "category": "game",
+      "categories": [
+        { "id": "game", "order": 2 },
+        { "id": "board-game", "order": 2 }
+      ],
       "featured": false,
       "status": "public",
-      "order": 2,
       "url": "https://nagatacho-politics.vercel.app",
       "image": "images/nagatacho-politics.webp",
       "name": {
@@ -194,10 +202,11 @@
     },
     {
       "id": "tiny-gold-bar",
-      "category": "money-game",
+      "categories": [
+        { "id": "money-game", "order": 5 }
+      ],
       "featured": false,
       "status": "public",
-      "order": 5,
       "url": "https://tiny-gold-bar.vercel.app",
       "image": "images/tiny-gold-bar.webp",
       "name": {
@@ -226,17 +235,19 @@
     },
     {
       "id": "life-wealth",
-      "category": "money-game",
+      "categories": [
+        { "id": "money-game", "order": 4 },
+        { "id": "board-game", "order": 4 }
+      ],
       "featured": false,
       "status": "coming",
-      "order": 4,
       "url": null,
       "image": "images/life-wealth.webp",
       "name": {
         "ja": "LIFE & WEALTH"
       },
       "tagline": {
-        "ja": "投資とライフイベントを体験する人生ゲーム"
+        "ja": "投資とライフイベントの人生ゲーム"
       },
       "description": {
         "ja": "株や投資信託、住宅の購入、教育費などを体験しながら、資産形成を学べる Web のボードゲーム。"
@@ -258,10 +269,11 @@
     },
     {
       "id": "portfolio-pals",
-      "category": "money-game",
+      "categories": [
+        { "id": "money-game", "order": 3 }
+      ],
       "featured": false,
       "status": "public",
-      "order": 3,
       "url": "https://portfolio-pals.vercel.app",
       "image": "images/portfolio-pals.webp",
       "name": {
@@ -290,10 +302,11 @@
     },
     {
       "id": "sketch-japan-47",
-      "category": "game",
+      "categories": [
+        { "id": "game", "order": 3 }
+      ],
       "featured": false,
       "status": "public",
-      "order": 3,
       "url": "https://sketch-japan-47.vercel.app",
       "image": "images/sketch-japan-47.webp",
       "name": {
@@ -320,10 +333,11 @@
     },
     {
       "id": "dont-switch",
-      "category": "money-game",
+      "categories": [
+        { "id": "money-game", "order": 6 }
+      ],
       "featured": false,
       "status": "public",
-      "order": 6,
       "url": "https://don-t-switch.vercel.app",
       "image": "images/dont-switch.webp",
       "name": {
@@ -352,10 +366,11 @@
     },
     {
       "id": "stock-price-maker",
-      "category": "money-game",
+      "categories": [
+        { "id": "money-game", "order": 7 }
+      ],
       "featured": false,
       "status": "coming",
-      "order": 7,
       "url": null,
       "image": "images/stock-price-maker.webp",
       "name": {
@@ -384,10 +399,11 @@
     },
     {
       "id": "clink-to-rich",
-      "category": "money-game",
+      "categories": [
+        { "id": "money-game", "order": 8 }
+      ],
       "featured": false,
       "status": "public",
-      "order": 8,
       "url": "https://clink-to-rich.vercel.app",
       "image": "images/clink-to-rich.webp",
       "name": {
@@ -416,10 +432,11 @@
     },
     {
       "id": "pension-office",
-      "category": "money-game",
+      "categories": [
+        { "id": "money-game", "order": 9 }
+      ],
       "featured": false,
       "status": "coming",
-      "order": 9,
       "url": null,
       "image": "images/pension-office.webp",
       "name": {
@@ -448,10 +465,11 @@
     },
     {
       "id": "kabukura-nengajo",
-      "category": "money-game",
+      "categories": [
+        { "id": "money-game", "order": 10 }
+      ],
       "featured": false,
       "status": "coming",
-      "order": 10,
       "url": null,
       "image": "images/kabukura-nengajo.webp",
       "name": {
@@ -480,10 +498,11 @@
     },
     {
       "id": "octopus-brothers",
-      "category": "board-game",
+      "categories": [
+        { "id": "board-game", "order": 3 }
+      ],
       "featured": false,
       "status": "coming",
-      "order": 1,
       "url": null,
       "image": "images/octopus-brothers.webp",
       "name": {

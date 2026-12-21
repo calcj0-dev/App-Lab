@@ -192,8 +192,32 @@ export function validateData(raw: RawData, options: ValidateOptions): string[] {
           appIds.add(app.id);
         }
 
-        if (typeof app.category !== 'string' || !categoryIds.has(app.category)) {
-          err('apps.json', f('category'), `site.json の categories のどれか（${[...categoryIds].join('／')}）にしてください`);
+        // categories: [{ id, order }, …]. The first is the main one. order is unique within each category.
+        if (!Array.isArray(app.categories) || app.categories.length === 0) {
+          err('apps.json', f('categories'), '[{ "id": "game", "order": 1 }] の形で1つ以上書いてください');
+        } else {
+          const seen = new Set<string>();
+          app.categories.forEach((c: unknown, k: number) => {
+            const fc = f(`categories[${k}]`);
+            if (!isObj(c)) {
+              err('apps.json', fc, '{ "id": …, "order": … } の形で書いてください');
+              return;
+            }
+            if (typeof c.id !== 'string' || !categoryIds.has(c.id)) {
+              err('apps.json', `${fc}.id`, `site.json の categories のどれか（${[...categoryIds].join('／')}）にしてください`);
+            } else if (seen.has(c.id)) {
+              err('apps.json', `${fc}.id`, `「${c.id}」が2回書かれています`);
+            }
+            if (!isInt(c.order) || c.order < 1) {
+              err('apps.json', `${fc}.order`, '1 以上の整数にしてください');
+            } else if (typeof c.id === 'string' && !seen.has(c.id)) {
+              const used = orderByCategory.get(c.id) ?? new Set<number>();
+              if (used.has(c.order)) err('apps.json', `${fc}.order`, `同じ分類（${c.id}）の中で order ${c.order} が重なっています`);
+              used.add(c.order);
+              orderByCategory.set(c.id, used);
+            }
+            if (typeof c.id === 'string') seen.add(c.id);
+          });
         }
 
         if (typeof app.featured !== 'boolean') {
@@ -208,17 +232,6 @@ export function validateData(raw: RawData, options: ValidateOptions): string[] {
           err('apps.json', f('url'), '公開中のアプリには https:// で始まる URL を書いてください');
         } else if (app.status === 'coming' && app.url !== null) {
           err('apps.json', f('url'), '準備中のアプリは null にしてください');
-        }
-
-        if (!isInt(app.order) || app.order < 1) {
-          err('apps.json', f('order'), '1 以上の整数にしてください');
-        } else if (typeof app.category === 'string') {
-          const used = orderByCategory.get(app.category) ?? new Set<number>();
-          if (used.has(app.order)) {
-            err('apps.json', f('order'), `同じ分類の中で order ${app.order} が重なっています`);
-          }
-          used.add(app.order);
-          orderByCategory.set(app.category, used);
         }
 
         checkImage('apps.json', f('image'), app.image);

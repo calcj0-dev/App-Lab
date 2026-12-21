@@ -18,12 +18,18 @@ export interface Note {
 
 export type AppStatus = 'public' | 'coming';
 
+/** One category an app is listed in, with its place there (設計書 5.1). */
+export interface AppCategory {
+  id: string;
+  order: number;
+}
+
 export interface App {
   id: string;
-  category: string;
+  /** The first is the main category (anchor and schema.org category). */
+  categories: AppCategory[];
   featured: boolean;
   status: AppStatus;
-  order: number;
   url: string | null;
   image: string | null;
   name: Localized;
