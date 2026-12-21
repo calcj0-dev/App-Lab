@@ -5,12 +5,12 @@ import { renderCard } from '../src/render/card.ts';
 import type { RenderContext } from '../src/render/context.ts';
 import { escapeHtml } from '../src/render/html.ts';
 import { t } from '../src/render/i18n.ts';
-import { groupApps, latestNews } from '../src/render/order.ts';
+import { addDays, groupApps, latestNews, newUntil } from '../src/render/order.ts';
 import { renderPage } from '../src/render/page.ts';
 import { renderProfile } from '../src/render/profile.ts';
 import { withUtm } from '../src/render/utm.ts';
 
-const build = { version: '0.3.0', year: 2026, siteUrl: 'https://app-lab-rust.vercel.app/' };
+const build = { version: '0.3.0', year: 2026, siteUrl: 'https://app-lab-rust.vercel.app/', today: '2026-12-21' };
 
 function data(): PortalData {
   return structuredClone(loadData());
@@ -215,9 +215,9 @@ describe('T-09 referrer', () => {
     expect(head + body).not.toContain('no-referrer');
   });
 
-  it('every link opens in a new tab with rel="noopener" only', () => {
+  it('every link to another site opens in a new tab with rel="noopener" only', () => {
     const { body } = renderPage(data(), build);
-    const links = body.match(/<a [^>]*>/g) ?? [];
+    const links = (body.match(/<a [^>]*>/g) ?? []).filter((a) => !a.includes('href="#'));
     expect(links.length).toBeGreaterThan(0);
     for (const link of links) expect(link).toContain(' target="_blank" rel="noopener"');
   });
@@ -250,5 +250,79 @@ describe('profile avatar', () => {
     const d = data();
     d.site.author.avatar = null;
     expect(renderProfile(ctx(d))).toContain('<span class="avatar avatar--fallback" aria-hidden="true">T</span>');
+  });
+});
+
+describe('table of contents', () => {
+  it('links to each category with its number of public apps, then the news', () => {
+    const { body } = renderPage(data(), build);
+    const toc = body.slice(body.indexOf('<nav class="toc"'), body.indexOf('</nav>'));
+    expect(toc).toContain('aria-label="このページの見出し"');
+    expect(toc).toContain('href="#category-tool">資産形成のツール<span class="toc-count">1</span>');
+    expect(toc).toContain('href="#category-money-game">お金のゲーム<span class="toc-count">6</span>');
+    expect(toc).toContain('href="#category-game">いろいろなゲーム<span class="toc-count">3</span>');
+    expect(toc).toContain('href="#news-heading">お知らせ</a>');
+    expect(toc).not.toContain('target=');
+  });
+
+  it('sits between the profile and the first category', () => {
+    const { body } = renderPage(data(), build);
+    const at = ['class="profile"', 'class="toc"', 'id="category-tool"'].map((s) => body.indexOf(s));
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+  });
+});
+
+describe('coming list', () => {
+  it('lists coming apps after the cards, small and without links to the app', () => {
+    const { body } = renderPage(data(), build);
+    const money = body.slice(body.indexOf('id="category-money-game"'), body.indexOf('id="category-game"'));
+    const list = money.slice(money.indexOf('<div class="coming"'));
+    expect(money.indexOf('<div class="cards">')).toBeLessThan(money.indexOf('<div class="coming"'));
+    expect(list).toContain('<h3 class="coming-heading" id="coming-money-game">もうすぐ公開（4）</h3>');
+    expect(list).toContain('<li class="coming-item" id="app-life-wealth"><img class="coming-image" src="/images/life-wealth.webp"');
+    expect(list).toContain('<p class="coming-name">株クラ年賀状メーカー</p>');
+    expect((list.match(/<a /g) ?? []).length).toBe(1);
+    expect(list).toContain('href="https://x.com/shooojp19" target="_blank" rel="noopener">公開したら X でお知らせします</a>');
+    expect(body).not.toContain('<article class="card card--coming"');
+  });
+
+  it('is left out when a category has no coming apps', () => {
+    const { body } = renderPage(data(), build);
+    const games = body.slice(body.indexOf('id="category-game"'), body.indexOf('id="news-heading"'));
+    expect(games).not.toContain('class="coming"');
+  });
+
+  it('shows only the list when every app in a category is coming', () => {
+    const d = data();
+    for (const id of ['city-chase', 'nagatacho-politics', 'sketch-japan-47']) Object.assign(find(d, id), { status: 'coming', url: null });
+    const { body } = renderPage(d, build);
+    const games = body.slice(body.indexOf('id="category-game"'), body.indexOf('id="news-heading"'));
+    expect(games).not.toContain('class="cards"');
+    expect(games).toContain('もうすぐ公開（3）');
+  });
+});
+
+describe('NEW badge', () => {
+  it('adds days across months and years', () => {
+    expect(addDays('2026-12-12', 14)).toBe('2026-12-26');
+    expect(addDays('2026-12-25', 14)).toBe('2027-01-08');
+  });
+
+  it('lasts 14 days from the app\'s newest news item, for public apps only', () => {
+    const d = data();
+    const clink = find(d, 'clink-to-rich');
+    expect(newUntil(clink, d.news.items, '2026-12-12')).toBe('2026-12-26');
+    expect(newUntil(clink, d.news.items, '2026-12-26')).toBe('2026-12-26');
+    expect(newUntil(clink, d.news.items, '2026-12-27')).toBeNull();
+    expect(newUntil(find(d, 'life-wealth'), d.news.items, '2026-12-21')).toBeNull();
+    expect(newUntil(find(d, 'nagatacho-politics'), d.news.items, '2026-12-21')).toBeNull();
+  });
+
+  it('is shown on new cards with its last day, and not on older ones', () => {
+    const { body } = renderPage(data(), build);
+    expect(body).toContain('<span class="badge badge--new" data-new-until="2026-12-26">NEW</span>');
+    expect((body.match(/badge--new/g) ?? []).length).toBe(1);
+    const old = renderPage(data(), { ...build, today: '2027-02-01' }).body;
+    expect(old).not.toContain('badge--new');
   });
 });

@@ -17,6 +17,11 @@ function siteUrlFrom(env: Record<string, string>): string {
   return url;
 }
 
+/** Today as `YYYY-MM-DD` in Japan time (Vercel builds in UTC). */
+function localDate(): string {
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date());
+}
+
 // Builds the page HTML from data at build/dev time, plus sitemap.xml and robots.txt (設計書 1・8章).
 function portalHtml(env: Record<string, string>): Plugin {
   const siteUrl = siteUrlFrom(env);
@@ -28,6 +33,7 @@ function portalHtml(env: Record<string, string>): Plugin {
         year: new Date().getFullYear(),
         siteUrl,
         gscVerification: env.VITE_GSC_VERIFICATION || undefined,
+        today: localDate(),
       });
       return html.replace('<!--app-head-->', page.head).replace('<!--app-body-->', page.body);
     },

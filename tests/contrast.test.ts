@@ -48,6 +48,7 @@ const PAIRS: [string, string][] = [
   ['on-accent', 'accent-strong'],
   ['coming', 'card'],
   ['coming', 'bg'],
+  ['on-new', 'new'],
 ];
 
 describe.each([

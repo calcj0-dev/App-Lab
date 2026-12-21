@@ -11,6 +11,8 @@
   --placeholder: #dcefec;
   --chip: #eef3f2;
   --border: #dbe3e2;
+  --new: #c2410c;
+  --on-new: #ffffff;
   --shadow: 0 1px 3px rgb(15 40 38 / 0.08);
   color-scheme: light dark;
 }
@@ -28,6 +30,8 @@
     --placeholder: #1b3532;
     --chip: #22302e;
     --border: #2a3836;
+    --new: #fb923c;
+    --on-new: #0f1514;
     --shadow: none;
   }
 }
@@ -41,6 +45,12 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -202,12 +212,57 @@ h3 {
   margin-top: 12px;
 }
 
+/* ---- Table of contents (設計書 3.2) ---- */
+.toc {
+  margin-top: 16px;
+}
+
+.toc-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.toc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.toc-count {
+  min-width: 1.5em;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .toc-link:hover {
+    border-color: var(--accent-strong);
+  }
+}
+
 /* ---- ③④ Sections and cards ---- */
 .section {
   margin-top: 24px;
 }
 
 .section-heading {
+  scroll-margin-top: 12px;
   font-size: 1.0625rem;
   font-weight: 700;
   margin-bottom: 10px;
@@ -311,6 +366,12 @@ h3 {
 .badge--coming {
   border: 1px solid var(--coming);
   color: var(--coming);
+}
+
+.badge--new {
+  background: var(--new);
+  color: var(--on-new);
+  letter-spacing: 0.04em;
 }
 
 .card-tagline {
@@ -424,6 +485,74 @@ h3 {
   font-size: 0.75rem;
 }
 
+/* ---- Coming soon: a short list under the cards (設計書 3.3) ---- */
+.coming {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+.coming-heading {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.coming-list {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.coming-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.coming-image {
+  flex: none;
+  width: 112px;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--placeholder);
+}
+
+.coming-image.placeholder {
+  padding: 4px;
+}
+
+.coming-image .placeholder-name {
+  font-size: 0.6875rem;
+}
+
+.coming-text {
+  min-width: 0;
+}
+
+.coming-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.coming-tagline {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.coming .btn--coming {
+  align-self: flex-start;
+}
+
 /* ---- PC: games in 2 columns (設計書 2章) ---- */
 @media (min-width: 640px) {
   .cards {
@@ -431,6 +560,9 @@ h3 {
   }
   .card--featured {
     grid-column: 1 / -1;
+  }
+  .coming-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .card--featured .card-actions {
     flex-direction: row;

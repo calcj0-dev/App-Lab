@@ -32,7 +32,12 @@ function renderMedia(app: App, ctx: RenderContext, href: string | null): string 
     : `<div class="card-media">${media}</div>`;
 }
 
-export function renderCard(app: App, ctx: RenderContext): string {
+export interface CardOptions {
+  /** Last day to show NEW (`YYYY-MM-DD`); the page script hides it after that day. */
+  newUntil?: string | null;
+}
+
+export function renderCard(app: App, ctx: RenderContext, options: CardOptions = {}): string {
   const { messages, site, lang } = ctx;
   const isPublic = app.status === 'public' && app.url !== null;
   const href = isPublic ? withUtm(app.url as string, site.utm, app.featured ? 'featured' : 'card') : null;
@@ -44,6 +49,10 @@ export function renderCard(app: App, ctx: RenderContext): string {
   const badge = isPublic
     ? `<span class="badge badge--public">${escapeHtml(messages.card.public)}</span>`
     : `<span class="badge badge--coming">${escapeHtml(messages.card.coming)}</span>`;
+  const newBadge =
+    isPublic && options.newUntil
+      ? `<span class="badge badge--new" data-new-until="${escapeHtml(options.newUntil)}">${escapeHtml(messages.card.new)}</span>`
+      : '';
 
   const tags = loc(app.tags, lang);
   const tagList =
@@ -73,7 +82,7 @@ export function renderCard(app: App, ctx: RenderContext): string {
     `<article class="${classes.join(' ')}" id="app-${escapeHtml(app.id)}">`,
     renderMedia(app, ctx, href),
     '<div class="card-body">',
-    `<div class="card-title"><h3 class="card-name">${escapeHtml(loc(app.name, lang))}</h3>${badge}</div>`,
+    `<div class="card-title"><h3 class="card-name">${escapeHtml(loc(app.name, lang))}</h3>${badge}${newBadge}</div>`,
     `<p class="card-tagline">${escapeHtml(loc(app.tagline, lang))}</p>`,
     `<p class="card-description">${escapeHtml(loc(app.description, lang))}</p>`,
     tagList,

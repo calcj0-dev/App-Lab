@@ -12,6 +12,9 @@
     "follow": "X をフォロー",
     "note": "note を読む"
   },
+  "toc": {
+    "label": "このページの見出し"
+  },
   "categories": {
     "tool": "資産形成のツール",
     "money-game": "お金のゲーム",
@@ -23,7 +26,11 @@
     "open": "開く",
     "openFeatured": "{name} を使ってみる",
     "noteLink": "作った話（note）",
-    "comingAction": "公開したら X でお知らせします"
+    "comingAction": "公開したら X でお知らせします",
+    "new": "NEW"
+  },
+  "coming": {
+    "heading": "もうすぐ公開（{count}）"
   },
   "news": {
     "heading": "お知らせ",
