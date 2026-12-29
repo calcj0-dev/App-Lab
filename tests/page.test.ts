@@ -85,7 +85,17 @@ describe('T-03 ordering', () => {
       'pension-office',
     ]);
     expect(groups[2].apps.map((a) => a.id)).toEqual(['city-chase', 'nagatacho-politics', 'sketch-japan-47']);
-    expect(groups[3].apps.map((a) => a.id)).toEqual(['city-chase', 'nagatacho-politics', 'octopus-brothers', 'life-wealth']);
+    expect(groups[3].apps.map((a) => a.id)).toEqual([
+      'city-chase',
+      'nagatacho-politics',
+      'fortune-cat-lineup',
+      'octopus-brothers',
+      'life-wealth',
+      'greedy-caravan',
+      'no-copycat-chess',
+      'penguin-stop',
+      'foothold-chess',
+    ]);
   });
 
   it('moves a coming app up when it becomes public', () => {
@@ -262,7 +272,7 @@ describe('table of contents', () => {
     expect(toc).toContain('href="#category-tool">資産形成のツール<span class="toc-count">2</span>');
     expect(toc).toContain('href="#category-money-game">お金のゲーム<span class="toc-count">6</span>');
     expect(toc).toContain('href="#category-game">いろいろなゲーム<span class="toc-count">3</span>');
-    expect(toc).toContain('href="#category-board-game">ボードゲーム<span class="toc-count">2</span>');
+    expect(toc).toContain('href="#category-board-game">ボードゲーム<span class="toc-count">3</span>');
     expect(toc).toContain('href="#news-heading">お知らせ</a>');
     expect(toc).not.toContain('target=');
   });
@@ -316,7 +326,7 @@ describe('several categories', () => {
     expect(games).toContain('<h3 class="card-name">シティチェイス（City Chase）</h3>');
     expect(board).toContain('<h3 class="card-name">シティチェイス（City Chase）</h3>');
     expect(board).toContain('<p class="coming-name">LIFE &amp; WEALTH</p>');
-    expect(board).toContain('もうすぐ公開（2）');
+    expect(board).toContain('もうすぐ公開（6）');
   });
 
   it('puts the app-<id> anchor only in the main (first) category, so ids stay unique', () => {

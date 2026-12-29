@@ -526,6 +526,161 @@
       "imageAlt": {
         "ja": "オクトパスブラザーズの共有画像"
       }
+    },
+    {
+      "id": "fortune-cat-lineup",
+      "categories": [
+        { "id": "board-game", "order": 5 }
+      ],
+      "featured": false,
+      "status": "public",
+      "url": "https://fortune-cat-lineup.vercel.app",
+      "image": "images/fortune-cat-lineup.webp",
+      "name": {
+        "ja": "福ねこならべ"
+      },
+      "tagline": {
+        "ja": "置く猫は相手が選ぶ、招き猫ならべ"
+      },
+      "description": {
+        "ja": "4×4の盤に16匹の招き猫をならべ、同じ特徴の猫を4匹そろえたら勝ち。ただし、置く猫は相手が選んで渡します。CPU とも、2人でも遊べます。"
+      },
+      "tags": {
+        "ja": [
+          "無料",
+          "CPU 対戦",
+          "2人で遊べる"
+        ]
+      },
+      "notice": null,
+      "notes": [],
+      "imageAlt": {
+        "ja": "福ねこならべの共有画像"
+      }
+    },
+    {
+      "id": "greedy-caravan",
+      "categories": [
+        { "id": "board-game", "order": 6 }
+      ],
+      "featured": false,
+      "status": "coming",
+      "url": null,
+      "image": "images/greedy-caravan.webp",
+      "name": {
+        "ja": "欲ばりキャラバン"
+      },
+      "tagline": {
+        "ja": "欲ばるほど水が減る、砂漠のすごろく"
+      },
+      "description": {
+        "ja": "みんなで1つの水がめを分け合い、砂漠の奥のお宝を目指すすごろく。水がなくなる前にオアシスへ戻れたお宝だけが自分のもの。2〜6人で遊べます。"
+      },
+      "tags": {
+        "ja": [
+          "無料",
+          "CPU 対戦",
+          "2〜6人"
+        ]
+      },
+      "notice": null,
+      "notes": [],
+      "imageAlt": {
+        "ja": "欲ばりキャラバンの共有画像"
+      }
+    },
+    {
+      "id": "no-copycat-chess",
+      "categories": [
+        { "id": "board-game", "order": 7 }
+      ],
+      "featured": false,
+      "status": "coming",
+      "url": null,
+      "image": "images/no-copycat-chess.webp",
+      "name": {
+        "ja": "まねっこ禁止将棋"
+      },
+      "tagline": {
+        "ja": "相手の直前の動きは使えない将棋"
+      },
+      "description": {
+        "ja": "相手が直前に使った動き方は、次の自分の番に使えない小さな将棋。5×5 と 7×7 の盤で、CPU とも、2人でも遊べます。"
+      },
+      "tags": {
+        "ja": [
+          "無料",
+          "CPU 対戦",
+          "2人で遊べる"
+        ]
+      },
+      "notice": null,
+      "notes": [],
+      "imageAlt": {
+        "ja": "まねっこ禁止将棋の共有画像"
+      }
+    },
+    {
+      "id": "penguin-stop",
+      "categories": [
+        { "id": "board-game", "order": 8 }
+      ],
+      "featured": false,
+      "status": "coming",
+      "url": null,
+      "image": "images/penguin-stop.webp",
+      "name": {
+        "ja": "ぴたっとペンギン"
+      },
+      "tagline": {
+        "ja": "すべるペンギンを魚の上で止めよう"
+      },
+      "description": {
+        "ja": "止まれないペンギンを交互にすべらせて、先に魚の上でぴたっと止めたほうが勝ち。盤は対局のたびに変わります。CPU とも、2人でも遊べます。"
+      },
+      "tags": {
+        "ja": [
+          "無料",
+          "CPU 対戦",
+          "2人で遊べる"
+        ]
+      },
+      "notice": null,
+      "notes": [],
+      "imageAlt": {
+        "ja": "ぴたっとペンギンの共有画像"
+      }
+    },
+    {
+      "id": "foothold-chess",
+      "categories": [
+        { "id": "board-game", "order": 9 }
+      ],
+      "featured": false,
+      "status": "coming",
+      "url": null,
+      "image": "images/foothold-chess.webp",
+      "name": {
+        "ja": "足もと将棋"
+      },
+      "tagline": {
+        "ja": "立っているマスで動きが決まる将棋"
+      },
+      "description": {
+        "ja": "駒の動き方が、いま立っているマスの絵で決まる小さな将棋。盤は1局ごとに変わります。5×5 と 7×7 の盤で、CPU とも、2人でも遊べます。"
+      },
+      "tags": {
+        "ja": [
+          "無料",
+          "CPU 対戦",
+          "2人で遊べる"
+        ]
+      },
+      "notice": null,
+      "notes": [],
+      "imageAlt": {
+        "ja": "足もと将棋の共有画像"
+      }
     }
   ]
 }
