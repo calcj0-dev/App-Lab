@@ -469,8 +469,8 @@
         { "id": "money-game", "order": 10 }
       ],
       "featured": false,
-      "status": "coming",
-      "url": null,
+      "status": "public",
+      "url": "https://kabukura-nengajo.vercel.app",
       "image": "images/kabukura-nengajo.webp",
       "name": {
         "ja": "株クラ年賀状メーカー"

@@ -40,18 +40,9 @@ describe('T-07 head', () => {
     expect(website['@type']).toBe('WebSite');
     expect(website.url).toBe(SITE);
     const items = list.itemListElement.map((e: any) => e.item);
-    expect(items.map((i: any) => i.name)).toEqual([
-      'TAMERU（タメル）',
-      '積立投資を超えろ！',
-      '宝くじ100連ガチャ',
-      'シティチェイス（City Chase）',
-      '永田町ポリティクス',
-      '金塊、ちっさ！',
-      '投資キャラ診断',
-      '都道府県お絵かき採点',
-      '乗り換えたら負け',
-      '億までチャリン',
-    ]);
+    const d = data();
+    expect(items.map((i: any) => i.name)).toEqual(d.apps.filter((a) => a.status === 'public').map((a) => a.name.ja));
+    expect(items.map((i: any) => i.name)).toContain('株クラ年賀状メーカー');
     expect(items[0].applicationCategory).toBe('FinanceApplication');
     expect(items[1].applicationCategory).toBe('GameApplication');
     expect(items.every((i: any) => !String(i.url).includes('utm_'))).toBe(true);

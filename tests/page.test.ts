@@ -80,10 +80,10 @@ describe('T-03 ordering', () => {
       'tiny-gold-bar',
       'dont-switch',
       'clink-to-rich',
+      'kabukura-nengajo',
       'life-wealth',
       'stock-price-maker',
       'pension-office',
-      'kabukura-nengajo',
     ]);
     expect(groups[2].apps.map((a) => a.id)).toEqual(['city-chase', 'nagatacho-politics', 'sketch-japan-47']);
     expect(groups[3].apps.map((a) => a.id)).toEqual(['city-chase', 'nagatacho-politics', 'octopus-brothers', 'life-wealth']);
@@ -93,7 +93,7 @@ describe('T-03 ordering', () => {
     const d = data();
     Object.assign(find(d, 'stock-price-maker'), { status: 'public', url: 'https://example.com' });
     const money = groupApps(d.apps, d.site.categories)[1].apps.map((a) => a.id);
-    expect(money.slice(5, 8)).toEqual(['stock-price-maker', 'clink-to-rich', 'life-wealth']);
+    expect(money.slice(5, 9)).toEqual(['stock-price-maker', 'clink-to-rich', 'kabukura-nengajo', 'life-wealth']);
   });
 
   it('renders sections in that order', () => {
@@ -261,7 +261,7 @@ describe('table of contents', () => {
     const toc = body.slice(body.indexOf('<nav class="toc"'), body.indexOf('</nav>'));
     expect(toc).toContain('aria-label="このページの見出し"');
     expect(toc).toContain('href="#category-tool">資産形成のツール<span class="toc-count">1</span>');
-    expect(toc).toContain('href="#category-money-game">お金のゲーム<span class="toc-count">6</span>');
+    expect(toc).toContain('href="#category-money-game">お金のゲーム<span class="toc-count">7</span>');
     expect(toc).toContain('href="#category-game">いろいろなゲーム<span class="toc-count">3</span>');
     expect(toc).toContain('href="#category-board-game">ボードゲーム<span class="toc-count">2</span>');
     expect(toc).toContain('href="#news-heading">お知らせ</a>');
@@ -281,9 +281,10 @@ describe('coming list', () => {
     const money = body.slice(body.indexOf('id="category-money-game"'), body.indexOf('id="category-game"'));
     const list = money.slice(money.indexOf('<div class="coming"'));
     expect(money.indexOf('<div class="cards">')).toBeLessThan(money.indexOf('<div class="coming"'));
-    expect(list).toContain('<h3 class="coming-heading" id="coming-money-game">もうすぐ公開（4）</h3>');
+    expect(list).toContain('<h3 class="coming-heading" id="coming-money-game">もうすぐ公開（3）</h3>');
     expect(list).toContain('<li class="coming-item" id="app-life-wealth"><img class="coming-image" src="/images/life-wealth.webp"');
-    expect(list).toContain('<p class="coming-name">株クラ年賀状メーカー</p>');
+    expect(list).toContain('<p class="coming-name">年金運用課へようこそ</p>');
+    expect(list).not.toContain('株クラ年賀状メーカー');
     expect((list.match(/<a /g) ?? []).length).toBe(1);
     expect(list).toContain('href="https://x.com/shooojp19" target="_blank" rel="noopener">公開したら X でお知らせします</a>');
     expect(body).not.toContain('<article class="card card--coming"');
@@ -354,10 +355,15 @@ describe('NEW badge', () => {
   });
 
   it('is shown on new cards with its last day, and not on older ones', () => {
-    const { body } = renderPage(data(), build);
+    const d = data();
+    d.news.items = [
+      { date: '2026-12-12', appId: 'clink-to-rich', text: { ja: 'a' } },
+      { date: '2026-11-28', appId: 'dont-switch', text: { ja: 'b' } },
+    ];
+    const { body } = renderPage(d, build);
     expect(body).toContain('<span class="badge badge--new" data-new-until="2026-12-26">NEW</span>');
     expect((body.match(/badge--new/g) ?? []).length).toBe(1);
-    const old = renderPage(data(), { ...build, today: '2027-02-01' }).body;
+    const old = renderPage(d, { ...build, today: '2027-02-01' }).body;
     expect(old).not.toContain('badge--new');
   });
 });
