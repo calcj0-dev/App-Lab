@@ -466,7 +466,7 @@
     {
       "id": "kabukura-nengajo",
       "categories": [
-        { "id": "money-game", "order": 10 }
+        { "id": "tool", "order": 3 }
       ],
       "featured": false,
       "status": "public",

@@ -72,7 +72,7 @@ describe('T-03 ordering', () => {
     const d = data();
     const groups = groupApps(d.apps, d.site.categories);
     expect(groups.map((g) => g.category.id)).toEqual(['tool', 'money-game', 'game', 'board-game']);
-    expect(groups[0].apps.map((a) => a.id)).toEqual(['tameru', 'true-hourly-wage']);
+    expect(groups[0].apps.map((a) => a.id)).toEqual(['tameru', 'kabukura-nengajo', 'true-hourly-wage']);
     expect(groups[1].apps.map((a) => a.id)).toEqual([
       'trader-vs-autopilot',
       'takarakuji-gacha',
@@ -80,7 +80,6 @@ describe('T-03 ordering', () => {
       'tiny-gold-bar',
       'dont-switch',
       'clink-to-rich',
-      'kabukura-nengajo',
       'life-wealth',
       'stock-price-maker',
       'pension-office',
@@ -93,7 +92,7 @@ describe('T-03 ordering', () => {
     const d = data();
     Object.assign(find(d, 'stock-price-maker'), { status: 'public', url: 'https://example.com' });
     const money = groupApps(d.apps, d.site.categories)[1].apps.map((a) => a.id);
-    expect(money.slice(5, 9)).toEqual(['stock-price-maker', 'clink-to-rich', 'kabukura-nengajo', 'life-wealth']);
+    expect(money.slice(5, 8)).toEqual(['stock-price-maker', 'clink-to-rich', 'life-wealth']);
   });
 
   it('renders sections in that order', () => {
@@ -260,8 +259,8 @@ describe('table of contents', () => {
     const { body } = renderPage(data(), build);
     const toc = body.slice(body.indexOf('<nav class="toc"'), body.indexOf('</nav>'));
     expect(toc).toContain('aria-label="このページの見出し"');
-    expect(toc).toContain('href="#category-tool">資産形成のツール<span class="toc-count">1</span>');
-    expect(toc).toContain('href="#category-money-game">お金のゲーム<span class="toc-count">7</span>');
+    expect(toc).toContain('href="#category-tool">資産形成のツール<span class="toc-count">2</span>');
+    expect(toc).toContain('href="#category-money-game">お金のゲーム<span class="toc-count">6</span>');
     expect(toc).toContain('href="#category-game">いろいろなゲーム<span class="toc-count">3</span>');
     expect(toc).toContain('href="#category-board-game">ボードゲーム<span class="toc-count">2</span>');
     expect(toc).toContain('href="#news-heading">お知らせ</a>');
