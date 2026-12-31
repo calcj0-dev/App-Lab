@@ -10,8 +10,8 @@
   "categories": [
     { "id": "tool", "order": 1 },
     { "id": "money-game", "order": 2 },
-    { "id": "game", "order": 3 },
-    { "id": "board-game", "order": 4 }
+    { "id": "board-game", "order": 3 },
+    { "id": "game", "order": 4 }
   ],
   "utm": {
     "source": "portal",

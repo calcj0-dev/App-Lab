@@ -137,8 +137,7 @@
     {
       "id": "city-chase",
       "categories": [
-        { "id": "game", "order": 1 },
-        { "id": "board-game", "order": 1 }
+        { "id": "game", "order": 1 }
       ],
       "featured": false,
       "status": "public",
@@ -169,8 +168,7 @@
     {
       "id": "nagatacho-politics",
       "categories": [
-        { "id": "game", "order": 2 },
-        { "id": "board-game", "order": 2 }
+        { "id": "game", "order": 2 }
       ],
       "featured": false,
       "status": "public",
@@ -236,8 +234,7 @@
     {
       "id": "life-wealth",
       "categories": [
-        { "id": "money-game", "order": 4 },
-        { "id": "board-game", "order": 4 }
+        { "id": "money-game", "order": 4 }
       ],
       "featured": false,
       "status": "coming",
@@ -499,7 +496,7 @@
     {
       "id": "octopus-brothers",
       "categories": [
-        { "id": "board-game", "order": 3 }
+        { "id": "board-game", "order": 2 }
       ],
       "featured": false,
       "status": "coming",
@@ -530,7 +527,7 @@
     {
       "id": "fortune-cat-lineup",
       "categories": [
-        { "id": "board-game", "order": 5 }
+        { "id": "board-game", "order": 1 }
       ],
       "featured": false,
       "status": "public",
@@ -592,7 +589,7 @@
     {
       "id": "no-copycat-chess",
       "categories": [
-        { "id": "board-game", "order": 7 }
+        { "id": "board-game", "order": 3 }
       ],
       "featured": false,
       "status": "coming",
@@ -623,7 +620,7 @@
     {
       "id": "penguin-stop",
       "categories": [
-        { "id": "board-game", "order": 8 }
+        { "id": "board-game", "order": 5 }
       ],
       "featured": false,
       "status": "coming",
@@ -654,7 +651,7 @@
     {
       "id": "foothold-chess",
       "categories": [
-        { "id": "board-game", "order": 9 }
+        { "id": "board-game", "order": 4 }
       ],
       "featured": false,
       "status": "coming",

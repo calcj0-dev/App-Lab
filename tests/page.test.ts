@@ -71,7 +71,7 @@ describe('T-03 ordering', () => {
   it('groups by category, then public before coming, then by order', () => {
     const d = data();
     const groups = groupApps(d.apps, d.site.categories);
-    expect(groups.map((g) => g.category.id)).toEqual(['tool', 'money-game', 'game', 'board-game']);
+    expect(groups.map((g) => g.category.id)).toEqual(['tool', 'money-game', 'board-game', 'game']);
     expect(groups[0].apps.map((a) => a.id)).toEqual(['tameru', 'kabukura-nengajo', 'true-hourly-wage']);
     expect(groups[1].apps.map((a) => a.id)).toEqual([
       'trader-vs-autopilot',
@@ -84,18 +84,16 @@ describe('T-03 ordering', () => {
       'stock-price-maker',
       'pension-office',
     ]);
-    expect(groups[2].apps.map((a) => a.id)).toEqual(['city-chase', 'nagatacho-politics', 'sketch-japan-47']);
-    expect(groups[3].apps.map((a) => a.id)).toEqual([
-      'city-chase',
-      'nagatacho-politics',
+    expect(groups[2].apps.map((a) => a.id)).toEqual([
       'fortune-cat-lineup',
       'octopus-brothers',
-      'life-wealth',
-      'greedy-caravan',
       'no-copycat-chess',
-      'penguin-stop',
       'foothold-chess',
+      'penguin-stop',
+      'greedy-caravan',
     ]);
+    expect(groups[3].apps.map((a) => a.id)).toEqual(['city-chase', 'nagatacho-politics', 'sketch-japan-47']);
+    expect(d.apps.every((a) => a.categories.length === 1)).toBe(true);
   });
 
   it('moves a coming app up when it becomes public', () => {
@@ -107,7 +105,7 @@ describe('T-03 ordering', () => {
 
   it('renders sections in that order', () => {
     const { body } = renderPage(data(), build);
-    const positions = ['id="category-tool"', 'id="category-money-game"', 'id="category-game"', 'id="news-heading"'].map((s) => body.indexOf(s));
+    const positions = ['id="category-tool"', 'id="category-money-game"', 'id="category-board-game"', 'id="category-game"', 'id="news-heading"'].map((s) => body.indexOf(s));
     expect(positions.every((p) => p >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
   });
@@ -269,10 +267,10 @@ describe('table of contents', () => {
     const { body } = renderPage(data(), build);
     const toc = body.slice(body.indexOf('<nav class="toc"'), body.indexOf('</nav>'));
     expect(toc).toContain('aria-label="このページの見出し"');
-    expect(toc).toContain('href="#category-tool">資産形成のツール<span class="toc-count">2</span>');
+    expect(toc).toContain('href="#category-tool">ツール<span class="toc-count">2</span>');
     expect(toc).toContain('href="#category-money-game">お金のゲーム<span class="toc-count">6</span>');
     expect(toc).toContain('href="#category-game">いろいろなゲーム<span class="toc-count">3</span>');
-    expect(toc).toContain('href="#category-board-game">ボードゲーム<span class="toc-count">3</span>');
+    expect(toc).toContain('href="#category-board-game">ボードゲーム<span class="toc-count">1</span>');
     expect(toc).toContain('href="#news-heading">お知らせ</a>');
     expect(toc).not.toContain('target=');
   });
@@ -287,7 +285,7 @@ describe('table of contents', () => {
 describe('coming list', () => {
   it('lists coming apps after the cards, small and without links to the app', () => {
     const { body } = renderPage(data(), build);
-    const money = body.slice(body.indexOf('id="category-money-game"'), body.indexOf('id="category-game"'));
+    const money = body.slice(body.indexOf('id="category-money-game"'), body.indexOf('id="category-board-game"'));
     const list = money.slice(money.indexOf('<div class="coming"'));
     expect(money.indexOf('<div class="cards">')).toBeLessThan(money.indexOf('<div class="coming"'));
     expect(list).toContain('<h3 class="coming-heading" id="coming-money-game">もうすぐ公開（3）</h3>');
@@ -301,7 +299,7 @@ describe('coming list', () => {
 
   it('is left out when a category has no coming apps', () => {
     const { body } = renderPage(data(), build);
-    const games = body.slice(body.indexOf('id="category-game"'), body.indexOf('id="category-board-game"'));
+    const games = body.slice(body.indexOf('id="category-game"'), body.indexOf('id="news-heading"'));
     expect(games).toContain('class="cards"');
     expect(games).not.toContain('class="coming"');
   });
@@ -310,7 +308,7 @@ describe('coming list', () => {
     const d = data();
     for (const id of ['city-chase', 'nagatacho-politics', 'sketch-japan-47']) Object.assign(find(d, id), { status: 'coming', url: null });
     const { body } = renderPage(d, build);
-    const games = body.slice(body.indexOf('id="category-game"'), body.indexOf('id="category-board-game"'));
+    const games = body.slice(body.indexOf('id="category-game"'), body.indexOf('id="news-heading"'));
     expect(games).not.toContain('class="cards"');
     expect(games).toContain('もうすぐ公開（3）');
   });
@@ -318,22 +316,30 @@ describe('coming list', () => {
 
 describe('several categories', () => {
   const section = (body: string, id: string, next: string) => body.slice(body.indexOf(`id="category-${id}"`), body.indexOf(next));
+  // The real data lists each app once (2026-12-31); these build their own overlap.
+  const overlap = () => {
+    const d = data();
+    find(d, 'city-chase').categories.push({ id: 'board-game', order: 9 });
+    find(d, 'life-wealth').categories.push({ id: 'board-game', order: 10 });
+    return d;
+  };
 
   it('shows an app in each of its categories', () => {
-    const { body } = renderPage(data(), build);
-    const games = section(body, 'game', 'id="category-board-game"');
-    const board = section(body, 'board-game', 'id="news-heading"');
+    const { body } = renderPage(overlap(), build);
+    const games = section(body, 'game', 'id="news-heading"');
+    const board = section(body, 'board-game', 'id="category-game"');
     expect(games).toContain('<h3 class="card-name">シティチェイス（City Chase）</h3>');
     expect(board).toContain('<h3 class="card-name">シティチェイス（City Chase）</h3>');
     expect(board).toContain('<p class="coming-name">LIFE &amp; WEALTH</p>');
     expect(board).toContain('もうすぐ公開（6）');
+    expect(body).toContain('ボードゲーム<span class="toc-count">2</span>');
   });
 
   it('puts the app-<id> anchor only in the main (first) category, so ids stay unique', () => {
-    const { body } = renderPage(data(), build);
-    expect(section(body, 'game', 'id="category-board-game"')).toContain('id="app-city-chase"');
-    expect(section(body, 'money-game', 'id="category-game"')).toContain('id="app-life-wealth"');
-    const board = section(body, 'board-game', 'id="news-heading"');
+    const { body } = renderPage(overlap(), build);
+    expect(section(body, 'game', 'id="news-heading"')).toContain('id="app-city-chase"');
+    expect(section(body, 'money-game', 'id="category-board-game"')).toContain('id="app-life-wealth"');
+    const board = section(body, 'board-game', 'id="category-game"');
     expect(board).not.toContain('id="app-city-chase"');
     expect(board).not.toContain('id="app-life-wealth"');
     expect(board).toContain('id="app-octopus-brothers"');
@@ -342,7 +348,7 @@ describe('several categories', () => {
   });
 
   it('lists an app once in the structured data', () => {
-    const { head } = renderPage(data(), build);
+    const { head } = renderPage(overlap(), build);
     expect(head.match(/"name":"シティチェイス（City Chase）"/g)?.length).toBe(1);
   });
 });

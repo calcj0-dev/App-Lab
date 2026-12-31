@@ -50,7 +50,7 @@ describe('validateData', () => {
     ['no category', (d) => (app(d, 'city-chase').categories = []), 'city-chase の categories'],
     ['same category twice', (d) => app(d, 'city-chase').categories.push({ id: 'game', order: 9 }), '2回書かれています'],
     ['duplicate order in category', (d) => (app(d, 'sketch-japan-47').categories[0].order = 1), 'sketch-japan-47 の categories[0].order'],
-    ['duplicate order in a second category', (d) => (app(d, 'life-wealth').categories[1].order = 1), 'life-wealth の categories[1].order'],
+    ['duplicate order in a second category', (d) => app(d, 'foothold-chess').categories.push({ id: 'game', order: 1 }), 'foothold-chess の categories[1].order'],
     ['missing image file', (d) => (app(d, 'tameru').image = 'images/missing.webp'), 'public/images/missing.webp がありません'],
     ['image too large', (d) => (app(d, 'tameru').image = 'images/big.webp'), '画像が大きすぎます'],
     ['missing avatar file', (d) => (d.site.author.avatar = 'images/no-avatar.webp'), 'author.avatar'],
